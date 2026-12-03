@@ -1,0 +1,78 @@
+:root {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #203a35;
+  background: #f3f6f4;
+  font-synthesis: none;
+  line-height: 1.6;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, input, select, textarea { font: inherit; }
+button, summary { cursor: pointer; }
+button {
+  border: 1px solid #215e4e;
+  border-radius: 7px;
+  padding: .65rem 1rem;
+  color: white;
+  background: #215e4e;
+}
+button:hover:not(:disabled) { background: #174637; }
+button:disabled { opacity: .6; cursor: wait; }
+button.secondary { background: white; color: #215e4e; }
+button.secondary:hover:not(:disabled) { background: #edf4ef; }
+:focus-visible { outline: 3px solid #be770c; outline-offset: 3px; }
+h1 { font-size: 1.8rem; margin-top: 0; }
+h2 { font-size: 1.25rem; }
+p { overflow-wrap: anywhere; }
+.app-shell { max-width: 1050px; margin: auto; padding: 1.5rem; }
+.auth-shell { max-width: 530px; margin: 3rem auto; padding: 1.5rem; }
+.brand { font-size: 1.7rem; font-weight: 750; margin: 0; letter-spacing: -.05rem; }
+.app-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.app-header p { margin: .2rem 0; }
+nav { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.5rem 0; }
+nav button { background: white; color: #215e4e; }
+nav button[aria-current="page"] { background: #215e4e; color: white; }
+nav button:hover:not(:disabled) { color: white; }
+section { min-width: 0; }
+.app-shell > section, .app-shell > section > section, .auth-shell form {
+  background: white;
+  border: 1px solid #d9e3dd;
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+form { margin: 1rem 0 1.5rem; }
+section > form { padding: 1.25rem; background: #f6f9f7; border-radius: 8px; }
+label { display: block; font-weight: 600; margin-bottom: 1rem; }
+input:not([type="color"]), select, textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin-top: .35rem;
+  padding: .65rem .75rem;
+  border: 1px solid #aebfb4;
+  border-radius: 6px;
+  background: white;
+  color: #203a35;
+}
+input[type="color"] { display: block; height: 45px; width: 70px; margin-top: .35rem; }
+textarea { min-height: 100px; resize: vertical; }
+ul { padding-left: 1.3rem; }
+li { padding: .6rem 0; border-bottom: 1px solid #e6ece8; overflow-wrap: anywhere; }
+li p { margin: .3rem 0; }
+[role="alert"] { background: #fff0ef; border-left: 4px solid #b52e25; color: #84251f; padding: .75rem; }
+[role="status"] { background: #e7f2eb; padding: .75rem; }
+summary { font-weight: 600; padding: .6rem 0; }
+.back-button { margin-bottom: 1rem; }
+.toolbar, .actions { display: flex; gap: 1rem; flex-wrap: wrap; align-items: end; margin: 1rem 0; }
+.toolbar label { flex: 1; min-width: 120px; }
+.image-canvas, .patient-image { display: block; max-width: 100%; height: auto; border: 1px solid #aebfb4; }
+.image-canvas { touch-action: none; cursor: crosshair; }
+@media (max-width: 600px) {
+  .app-shell, .auth-shell { padding: 1rem; }
+  .auth-shell { margin: 1rem auto; }
+  .app-shell > section, .auth-shell form { padding: 1rem; }
+  .app-header { align-items: start; }
+  nav button { flex: 1 1 40%; }
+  .actions button { width: 100%; }
+}
