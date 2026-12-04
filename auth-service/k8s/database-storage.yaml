@@ -1,0 +1,12 @@
+# Beställer lagring för PostgreSQL-data
+# Utan detta försvinner all data om podden startar om
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: auth-db-data
+  namespace: lab2
+spec:
+  accessModes: [ReadWriteOnce]   # en pod i taget kan skriva
+  resources:
+    requests:
+      storage: 1Gi               # 1 GB räcker gott för labben

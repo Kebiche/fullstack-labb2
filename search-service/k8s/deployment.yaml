@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: search-service
+  namespace: lab2
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: search-service
+  template:
+    metadata:
+      labels:
+        app: search-service
+    spec:
+      containers:
+        - name: search-service
+          image: search-service:lab2
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8084
+          env:
+            - name: QUARKUS_REST_CLIENT__COM_JOURNAL_SEARCH_CLIENT_JOURNALCLIENT__URL
+              value: http://journal-service:8082tp://journal-service:8082

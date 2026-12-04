@@ -1,0 +1,41 @@
+# PostgreSQL-databas för auth-service
+# Deployment = "kör den här containern"
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth-db
+  namespace: lab2          # alla våra grejer hamnar i namespace "lab2"
+spec:
+  replicas: 1              # en databasinstans räcker
+  strategy:
+    type: Recreate         # stäng gamla innan ny startar (viktigt för databaser)
+  selector:
+    matchLabels:
+      app: auth-db
+  template:
+    metadata:
+      labels:
+        app: auth-db
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:15
+          ports:
+            - containerPort: 5432
+          env:
+            - name: POSTGRES_DB
+              value: authdb
+            - name: POSTGRES_USER
+              value: journal
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: auth-db-secret
+                  key: password
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/postgresql/data
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: auth-db-data

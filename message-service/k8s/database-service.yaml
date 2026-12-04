@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: message-db
+  namespace: lab2
+spec:
+  selector:
+    app: message-db
+  ports:
+    - port: 5432
