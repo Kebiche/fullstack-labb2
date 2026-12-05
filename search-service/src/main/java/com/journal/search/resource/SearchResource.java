@@ -7,6 +7,7 @@ import jakarta.ws.rs.*;
 import org.eclipse.microprofile.rest.client.inject.RestClient;
 import java.util.List;
 import java.util.stream.Collectors;
+import com.journal.search.kafka.PatientEventConsumer;
 
 @Path("/api/search")
 public class SearchResource {
@@ -35,6 +36,17 @@ public class SearchResource {
                                 .filter(p -> name == null || p.name.toLowerCase().contains(name.toLowerCase()))
                                 .collect(Collectors.toList())
                 );
+    }
+
+    @Inject
+    PatientEventConsumer patientEventConsumer;
+
+    @GET
+    @Path("/patients/kafka")
+    public List<PatientEventConsumer.CachedPatient> searchCachedPatients(@QueryParam("name") String name) {
+        return patientEventConsumer.getCachedPatients().stream()
+                .filter(p -> name == null || p.name.toLowerCase().contains(name.toLowerCase()))
+                .collect(Collectors.toList());
     }
 
     @GET

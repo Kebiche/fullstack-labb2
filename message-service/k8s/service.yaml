@@ -1,10 +1,10 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: journal-service
+  name: message-service
   namespace: lab2
 spec:
   selector:
-    app: journal-service
+    app: message-service
   ports:
-    - port: 8082
+    - port: 8083

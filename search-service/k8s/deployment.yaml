@@ -13,6 +13,7 @@ spec:
       labels:
         app: search-service
     spec:
+      enableServiceLinks: false
       containers:
         - name: search-service
           image: search-service:lab2
@@ -21,4 +22,4 @@ spec:
             - containerPort: 8084
           env:
             - name: QUARKUS_REST_CLIENT__COM_JOURNAL_SEARCH_CLIENT_JOURNALCLIENT__URL
-              value: http://journal-service:8082tp://journal-service:8082
+              value: "http://journal-service:8082"

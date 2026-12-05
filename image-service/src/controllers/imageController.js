@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import multer from 'multer';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { config } from '../config.js';
 
@@ -17,6 +17,16 @@ export function createImageRouter() {
         }),
         limits: { fileSize: 10 * 1024 * 1024 },
     }).single('image');
+
+    router.get('/', async (request, response) => {
+        try {
+            const files = await readdir(config.uploadDirectory);
+            const images = files.filter(f => /\.(jpe?g|png|webp)$/i.test(f));
+            response.json(images);
+        } catch {
+            response.json([]);
+        }
+    });
 
     router.post('/', upload, (request, response) => {
         if (!request.file) {

@@ -29,6 +29,13 @@
     </dependencyManagement>
 
     <dependencies>
+
+        <!-- 3. Kafka - lyssna på events från journal-service -->
+        <dependency>
+            <groupId>io.quarkus</groupId>
+            <artifactId>quarkus-smallrye-reactive-messaging-kafka</artifactId>
+        </dependency>
+
         <!-- 1. RESTEasy Reactive — Quarkus version av Spring Web, men reactive -->
         <dependency>
             <groupId>io.quarkus</groupId>
